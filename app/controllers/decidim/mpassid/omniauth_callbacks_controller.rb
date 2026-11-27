@@ -151,14 +151,20 @@ module Decidim
       private
 
       def authorize_user(user)
+        # User scopes to organization
+        # rubocop:disable Decidim/OrganizationScopedFinder
         authorization = Decidim::Authorization.find_by(
+          # rubocop:enable Decidim/OrganizationScopedFinder
           name: "mpassid_nids",
           unique_id: user_signature
         )
         if authorization
           return nil if authorization.user != user
         else
+          # User scopes to organization
+          # rubocop:disable Decidim/OrganizationScopedFinder
           authorization = Decidim::Authorization.find_or_initialize_by(
+            # rubocop:enable Decidim/OrganizationScopedFinder
             name: "mpassid_nids",
             user:
           )
